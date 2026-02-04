@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface SectionProps extends React.HTMLAttributes<HTMLElement> {
+interface SectionProps extends Omit<HTMLMotionProps<"section">, "ref"> {
   children: React.ReactNode;
   animate?: boolean;
   id?: string;
@@ -16,8 +16,6 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
  */
 export const Section = React.forwardRef<HTMLElement, SectionProps>(
   ({ children, className, animate = true, id, ...props }, ref) => {
-    const Component = animate ? motion.section : "section";
-
     const animationProps = animate
       ? {
           initial: { opacity: 0, y: 20 },
@@ -28,7 +26,7 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
       : {};
 
     return (
-      <Component
+      <motion.section
         ref={ref}
         id={id}
         className={cn("section-padding", className)}
@@ -36,7 +34,7 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
         {...props}
       >
         {children}
-      </Component>
+      </motion.section>
     );
   }
 );
