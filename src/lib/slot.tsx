@@ -14,7 +14,7 @@ export const Slot = React.forwardRef<HTMLElement, SlotProps>(
         ...props,
         ...children.props,
         ref,
-      } as any);
+      } as React.HTMLAttributes<HTMLElement>);
     }
     return <>{children}</>;
   }

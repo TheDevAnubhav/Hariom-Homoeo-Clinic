@@ -14,7 +14,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CONTACT_INFO, SITE_CONFIG } from "@/constants/data";
+import { CONTACT_INFO } from "@/constants/data";
 
 /**
  * Contact page component

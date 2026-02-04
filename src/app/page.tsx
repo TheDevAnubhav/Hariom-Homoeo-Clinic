@@ -30,7 +30,7 @@ import {
   SITE_CONFIG 
 } from "@/constants/data";
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Heart,
   Sparkles,
   PawPrint,
